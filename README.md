@@ -1,79 +1,46 @@
-# @npmcli/promise-spawn
+# CCA Autofix Demo
 
-Spawn processes the way the npm cli likes to do.  Give it some options,
-it'll give you a Promise that resolves or rejects based on the results of
-the execution.
+> **Source:** This demo uses [npm/promise-spawn](https://github.com/npm/promise-spawn), a real-world npm package with genuine CodeQL security alerts.
 
-## USAGE
+---
 
-```js
-const promiseSpawn = require('@npmcli/promise-spawn')
+## About This Demo
 
-promiseSpawn('ls', [ '-laF', 'some/dir/*.js' ], {
-  cwd: '/tmp/some/path', // defaults to process.cwd()
-  stdioString: true, // stdout/stderr as strings rather than buffers
-  stdio: 'pipe', // any node spawn stdio arg is valid here
-  // any other arguments to node child_process.spawn can go here as well,
-}, {
-  extra: 'things',
-  to: 'decorate',
-  the: 'result',
-}).then(result => {
-  // {code === 0, signal === null, stdout, stderr, and all the extras}
-  console.log('ok!', result)
-}).catch(er => {
-  // er has all the same properties as the result, set appropriately
-  console.error('failed!', er)
-})
-```
+This repository demonstrates **Copilot Autofix** capabilities for security campaigns. The alerts you'll see are real vulnerabilities detected by CodeQL in production code — not synthetic examples.
 
-## API
+---
 
-### `promiseSpawn(cmd, args, opts, extra)` -> `Promise`
+## The Team
 
-Run the command, return a Promise that resolves/rejects based on the
-process result.
-
-Result or error will be decorated with the properties in the `extra`
-object.  You can use this to attach some helpful info about _why_ the
-command is being run, if it makes sense for your use case.
-
-If `stdio` is set to anything other than `'inherit'`, then the result/error
-will be decorated with `stdout` and `stderr` values.  If `stdioString` is
-set to `true`, these will be strings.  Otherwise they will be Buffer
-objects.
-
-Returned promise is decorated with the `stdin` stream if the process is set
-to pipe from `stdin`.  Writing to this stream writes to the `stdin` of the
-spawned process.
-
-#### Options
-
-- `stdioString` Boolean, default `true`.  Return stdout/stderr output as
-  strings rather than buffers.
-- `cwd` String, default `process.cwd()`.  Current working directory for
-  running the script.  Also the argument to `infer-owner` to determine
-  effective uid/gid when run as root on Unix systems.
-- `shell` Boolean or String. If false, no shell is used during spawn. If true,
-  the system default shell is used. If a String, that specific shell is used.
-  When a shell is used, the given command runs from within that shell by
-  concatenating the command and its escaped arguments and running the result.
-  This option is _not_ passed through to `child_process.spawn`.
-- Any other options for `child_process.spawn` can be passed as well.
-
-### `promiseSpawn.open(arg, opts, extra)` -> `Promise`
-
-Use the operating system to open `arg` with a default program. This is useful
-for things like opening the user's default browser to a specific URL.
-
-Depending on the platform in use this will use `start` (win32), `open` (darwin)
-or `xdg-open` (everything else). In the case of Windows Subsystem for Linux we
-use the default win32 behavior as it is much more predictable to open the arg
-using the host operating system.
-
-#### Options
-
-Options are identical to `promiseSpawn` except for the following:
-
-- `command` String, the command to use to open the file in question. Default is
-   one of `start`, `open` or `xdg-open` depending on platform in use.
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/aeisenberg">
+        <img src="https://avatars.githubusercontent.com/u/363559?v=4" width="100px;" alt="Andrew Eisenberg"/><br />
+        <sub><b>Andrew Eisenberg</b></sub><br />
+        <sub>@aeisenberg</sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/nickfyson">
+        <img src="https://avatars.githubusercontent.com/u/1482231?v=4" width="100px;" alt="Nick Fyson"/><br />
+        <sub><b>Nick Fyson</b></sub><br />
+        <sub>@nickfyson</sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/smowton">
+        <img src="https://avatars.githubusercontent.com/u/283483?v=4" width="100px;" alt="Chris Smowton"/><br />
+        <sub><b>Chris Smowton</b></sub><br />
+        <sub>@smowton</sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/zutshisunakshi">
+        <img src="https://avatars.githubusercontent.com/u/18541122?v=4" width="100px;" alt="Sunakshi Zutshi"/><br />
+        <sub><b>Sunakshi Zutshi</b></sub><br />
+        <sub>@zutshisunakshi</sub>
+      </a>
+    </td>
+  </tr>
+</table>
