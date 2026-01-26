@@ -103,6 +103,24 @@ PID2=$!
 wait $PID1 $PID2
 echo "✓ CodeQL default setup enabled on both repos"
 
+# Prompt user to enable FF for agentic repo
+echo ""
+echo "=============================================="
+echo "ACTION REQUIRED: Enable Feature Flag"
+echo "=============================================="
+echo ""
+echo "Please enable the CCA feature flag for the agentic repo:"
+echo ""
+echo "  Repo: ${FULL_REPO_2}"
+echo ""
+echo "  Go to: https://devportal.githubapp.com/feature-flags/code_scanning_autofix_use_cca/targeting-rules/actors-view?stamp=dotcom"
+echo ""
+echo "Add the repo to the feature flag targeting rules, then return here."
+echo ""
+read -p "Press Enter when the feature flag is enabled..."
+echo ""
+echo "✓ Continuing..."
+
 # Wait for alerts on both repos
 echo "Waiting for code scanning alerts on both repos..."
 MAX_ATTEMPTS=30
