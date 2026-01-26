@@ -204,6 +204,9 @@ EOF
 
 CAMPAIGN_NUMBER=$(echo "$CAMPAIGN_RESPONSE" | jq -r '.number')
 echo "✓ Security campaign created"
+echo ""
+echo "View campaign: https://github.com/orgs/${ORG}/security/campaigns/${CAMPAIGN_NUMBER}"
+echo ""
 
 # Wait for autofix on classic repo only (agentic won't have autofix)
 echo "Waiting for autofix suggestion on classic repo..."
