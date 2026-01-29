@@ -41,6 +41,21 @@ t.test('sh', (t) => {
     t.ok(proc.called)
   })
 
+  t.test('runs command with no arguments', async (t) => {
+    const proc = spawk.spawn('sh', ['-c', 'pwd'], { shell: false })
+      .stdout(Buffer.from('/home\n'))
+
+    const result = await promiseSpawn('pwd', [], { shell: 'sh' })
+    t.hasStrict(result, {
+      code: 0,
+      signal: undefined,
+      stdout: '/home',
+      stderr: '',
+    })
+
+    t.ok(proc.called)
+  })
+
   t.end()
 })
 
