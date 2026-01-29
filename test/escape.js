@@ -13,14 +13,14 @@ t.test('sh', (t) => {
     ['', `''`],
     ['test', 'test'],
     ['test words', `'test words'`],
-    ['$1', `'$1'`],
+    ['$1', `\\$1`],
     ['"$1"', `'"$1"'`],
-    [`'$1'`, `\\''$1'\\'`],
+    [`'$1'`, `"'\\$1'"`],
     ['\\$1', `'\\$1'`],
     ['--arg="$1"', `'--arg="$1"'`],
     ['--arg=npm exec -c "$1"', `'--arg=npm exec -c "$1"'`],
-    [`--arg=npm exec -c '$1'`, `'--arg=npm exec -c '\\''$1'\\'`],
-    [`'--arg=npm exec -c "$1"'`, `\\''--arg=npm exec -c "$1"'\\'`],
+    [`--arg=npm exec -c '$1'`, `"--arg=npm exec -c '\\$1'"`],
+    [`'--arg=npm exec -c "$1"'`, `"'--arg=npm exec -c \\"\\$1\\"'"`],
   ]
 
   for (const [input, expectation] of expectations) {
