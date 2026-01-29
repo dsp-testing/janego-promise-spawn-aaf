@@ -100,7 +100,7 @@ t.test('process.platform === darwin', (t) => {
   })
 
   t.test('respects opts.command', async (t) => {
-    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { command: 'browser', shell: false })
+    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { shell: false })
 
     const result = await promiseSpawn.open('https://google.com', { command: 'browser' })
     t.hasStrict(result, {
@@ -148,7 +148,7 @@ t.test('process.platform === linux', (t) => {
   })
 
   t.test('respects opts.command', async (t) => {
-    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { command: 'browser', shell: false })
+    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { shell: false })
 
     const result = await promiseSpawn.open('https://google.com', { command: 'browser' })
     t.hasStrict(result, {
@@ -265,7 +265,7 @@ t.test('process.platform === freebsd', (t) => {
   })
 
   t.test('respects opts.command', async (t) => {
-    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { command: 'browser', shell: false })
+    const proc = spawk.spawn('sh', ['-c', 'browser https\\://google.com'], { shell: false })
 
     const result = await promiseSpawn.open('https://google.com', { command: 'browser' })
     t.hasStrict(result, {
