@@ -56,6 +56,54 @@ t.test('sh', (t) => {
     t.ok(proc.called)
   })
 
+  t.test('escapes command injection attempts', async (t) => {
+    // Test that semicolons are escaped to prevent command injection
+    const proc = spawk.spawn('sh', ['-c', "echo 'test; cat /etc/passwd'"], { shell: false })
+      .stdout(Buffer.from('test; cat /etc/passwd\n'))
+
+    const result = await promiseSpawn('echo', ['test; cat /etc/passwd'], { shell: 'sh' })
+    t.hasStrict(result, {
+      code: 0,
+      signal: undefined,
+      stdout: 'test; cat /etc/passwd',
+      stderr: '',
+    })
+
+    t.ok(proc.called)
+  })
+
+  t.test('escapes dollar signs', async (t) => {
+    // Test that dollar signs are escaped to prevent variable expansion
+    const proc = spawk.spawn('sh', ['-c', 'echo \\$PATH'], { shell: false })
+      .stdout(Buffer.from('$PATH\n'))
+
+    const result = await promiseSpawn('echo', ['$PATH'], { shell: 'sh' })
+    t.hasStrict(result, {
+      code: 0,
+      signal: undefined,
+      stdout: '$PATH',
+      stderr: '',
+    })
+
+    t.ok(proc.called)
+  })
+
+  t.test('escapes backticks', async (t) => {
+    // Test that backticks are escaped to prevent command substitution
+    const proc = spawk.spawn('sh', ['-c', 'echo \\`whoami\\`'], { shell: false })
+      .stdout(Buffer.from('`whoami`\n'))
+
+    const result = await promiseSpawn('echo', ['`whoami`'], { shell: 'sh' })
+    t.hasStrict(result, {
+      code: 0,
+      signal: undefined,
+      stdout: '`whoami`',
+      stderr: '',
+    })
+
+    t.ok(proc.called)
+  })
+
   t.end()
 })
 
